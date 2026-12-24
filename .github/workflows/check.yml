@@ -10,8 +10,14 @@ jobs:
       - name: Look for a heading
         run: grep -q "<h1>" index.html
 
+      - name: Log in to Docker Hub
+        run: echo "${{ secrets.DOCKERHUB_TOKEN }}" | docker login -u "${{ secrets.DOCKERHUB_USERNAME }}" --password-stdin
+
       - name: Build the Docker image
-        run: docker build -t my-page .
+        run: docker build -t ${{ secrets.DOCKERHUB_USERNAME }}/my-page:latest .
+
+      - name: Push the image
+        run: docker push ${{ secrets.DOCKERHUB_USERNAME }}/my-page:latest
 
   deploy:
     needs: check
