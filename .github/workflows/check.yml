@@ -1,0 +1,11 @@
+name: Check my page
+
+on: push
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Look for a heading
+        run: grep -q "<h1>" index.html
