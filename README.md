@@ -13,4 +13,4 @@ https://uzowilliams.github.io/My-first-pipeline/
 ## What I learned
 - How to write a GitHub Actions workflow
 - How to read logs when a check fails
-- Why a failed check should block a release
+- Why a failed check should block a release.
