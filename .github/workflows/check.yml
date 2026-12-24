@@ -10,6 +10,9 @@ jobs:
       - name: Look for a heading
         run: grep -q "<h1>" index.html
 
+      - name: Build the Docker image
+        run: docker build -t my-page .
+
   deploy:
     needs: check
     runs-on: ubuntu-latest
